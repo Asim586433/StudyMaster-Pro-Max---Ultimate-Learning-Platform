@@ -1,0 +1,3655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster Pro Max - Ultimate Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--dark);
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-light);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        /* App Container */
+        .app-container {
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Enhanced Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 15px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.25);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, white, #e2e8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-text p {
+            font-size: 11px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+            font-size: 10px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 2px solid var(--primary);
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Enhanced Search */
+        .search-container {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 15px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .search-container:focus-within {
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .search-container input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            flex: 1;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-voice {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-voice:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        /* Enhanced Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0 25px;
+            z-index: 1000;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            margin: 0 auto;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .nav-item.active {
+            background: rgba(124, 58, 237, 0.1);
+            color: var(--primary);
+        }
+        
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .nav-icon {
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-item.active .nav-icon {
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 25px 15px 120px;
+            min-height: calc(100vh - 130px);
+        }
+        
+        /* Enhanced Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+        
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .action-link {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(124, 58, 237, 0.05);
+        }
+        
+        .action-link:hover {
+            background: rgba(124, 58, 237, 0.1);
+            transform: translateX(5px);
+        }
+        
+        /* Enhanced Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        /* Enhanced Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--dark), var(--gray));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .stat-change {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .stat-change.positive {
+            color: var(--success);
+        }
+        
+        .stat-change.negative {
+            color: var(--danger);
+        }
+        
+        /* Enhanced AI Assistant */
+        .ai-assistant-card {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(15, 118, 110, 0.25);
+        }
+        
+        .ai-assistant-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .ai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ai-title {
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ai-pulse {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .ai-message {
+            font-size: 15px;
+            line-height: 1.5;
+            opacity: 0.95;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ai-actions {
+            display: flex;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ai-btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ai-btn.primary {
+            background: white;
+            color: #0f766e;
+        }
+        
+        .ai-btn.secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+        
+        .ai-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Enhanced Subjects Grid */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .subject-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .subject-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .subject-progress {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: var(--gray-light);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        /* Enhanced Practice Tests */
+        .tests-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .test-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .test-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .test-info h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .test-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        .test-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .test-tag.easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .test-tag.medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .test-tag.hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        
+        .test-action {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .test-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+        }
+        
+        /* Enhanced Quiz Screen */
+        .quiz-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 2000;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow-y: auto;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-timer {
+            background: var(--gray-light);
+            padding: 10px 18px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .quiz-progress-container {
+            margin: 25px 0;
+        }
+        
+        .quiz-progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+        }
+        
+        .quiz-progress-bar {
+            height: 8px;
+            background: var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .quiz-question {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-option {
+            background: var(--gray-light);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(124, 58, 237, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(124, 58, 237, 0.05);
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .quiz-option.incorrect {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.05);
+        }
+        
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--gray);
+            flex-shrink: 0;
+        }
+        
+        .quiz-option.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .quiz-option.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+        
+        .quiz-option.incorrect .option-letter {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .quiz-btn {
+            padding: 16px 32px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .quiz-prev {
+            background: var(--gray-light);
+            color: var(--gray);
+        }
+        
+        .quiz-prev:hover:not(:disabled) {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        
+        .quiz-next {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .quiz-next:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+        }
+        
+        /* Enhanced Results Screen */
+        .results-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 2000;
+            padding: 40px 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow-y: auto;
+            text-align: center;
+        }
+        
+        .results-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 50px;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .results-score {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .results-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .results-subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .result-stat {
+            background: var(--gray-light);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .result-stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .result-stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        
+        .results-actions {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .results-btn {
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .results-btn.primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .results-btn.secondary {
+            background: var(--gray-light);
+            color: var(--gray);
+        }
+        
+        .results-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Enhanced Profile Screen */
+        .profile-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 1500;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow-y: auto;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 40px 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profile-info h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .profile-level {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            backdrop-filter: blur(5px);
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: -30px 20px 25px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-menu {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 0 20px 25px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            background: var(--gray-light);
+            transform: translateX(5px);
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .menu-text {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Enhanced Study Screen */
+        .study-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 1500;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow-y: auto;
+        }
+        
+        .study-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .study-category {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .study-category:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .study-category i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .study-category h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .study-category p {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        /* Enhanced Analytics Screen */
+        .analytics-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 1500;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow-y: auto;
+        }
+        
+        .analytics-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .analytics-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .analytics-subtitle {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .analytics-content {
+            padding: 25px;
+        }
+        
+        .analytics-chart {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .chart-period {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Enhanced Community Screen */
+        .community-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 1500;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow-y: auto;
+        }
+        
+        .community-header {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .community-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .community-stat {
+            text-align: center;
+        }
+        
+        .community-stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .community-stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        /* Enhanced Leaderboard Screen */
+        .leaderboard-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 1500;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow-y: auto;
+        }
+        
+        .leaderboard-header {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .leaderboard-tabs {
+            display: flex;
+            background: white;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .leaderboard-tab {
+            padding: 18px 20px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .leaderboard-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .leaderboard-list {
+            padding: 20px;
+        }
+        
+        /* Enhanced Flashcard Screen */
+        .flashcard-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 2000;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .flashcard {
+            width: 100%;
+            height: 380px;
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .flashcard-back {
+            background: white;
+            color: var(--dark);
+            transform: rotateY(180deg);
+            border: 2px solid var(--gray-light);
+        }
+        
+        .flashcard-category {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .flashcard-term {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .flashcard-hint {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+        
+        .flashcard-definition {
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .flashcard-example {
+            font-size: 16px;
+            color: var(--gray);
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        .flashcard-actions {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+        }
+        
+        .flashcard-btn {
+            padding: 16px 24px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .flashcard-again {
+            background: var(--gray-light);
+            color: var(--gray);
+        }
+        
+        .flashcard-again:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        
+        .flashcard-flip {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .flashcard-flip:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+        }
+        
+        .flashcard-next {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+        }
+        
+        .flashcard-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Enhanced Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--dark);
+            padding: 18px 22px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 320px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast i {
+            margin-right: 12px;
+            font-size: 22px;
+            color: var(--primary);
+        }
+        
+        /* Enhanced Loading Spinner */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 4000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid var(--gray-light);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 25px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Enhanced Achievement Badges */
+        .achievement-badge {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+        }
+        
+        /* Enhanced Voice Assistant */
+        .voice-assistant {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+            z-index: 900;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .voice-assistant:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.4);
+        }
+        
+        .voice-assistant.listening {
+            animation: pulse 1.5s infinite;
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+        
+        /* Enhanced Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            z-index: 900;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* Enhanced Study Timer */
+        .study-timer {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            z-index: 800;
+            display: none;
+        }
+        
+        .timer-display {
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .timer-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .timer-btn.start {
+            background: var(--success);
+            color: white;
+        }
+        
+        .timer-btn.pause {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .timer-btn.stop {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 500px) {
+            .stats-grid, .subjects-grid, .study-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-question {
+                font-size: 22px;
+            }
+            
+            .flashcard-term {
+                font-size: 32px;
+            }
+            
+            .results-score {
+                font-size: 56px;
+            }
+        }
+        
+        /* Dark Mode Support (Ready) */
+        .dark-mode {
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        
+        .dark-mode .card,
+        .dark-mode .stat-card,
+        .dark-mode .subject-card,
+        .dark-mode .test-card {
+            background: #1e293b;
+            color: #f1f5f9;
+            border-color: #334155;
+        }
+        
+        /* Print Mode Support */
+        @media print {
+            .bottom-nav,
+            .voice-assistant,
+            .fab,
+            .action-btn,
+            .test-action {
+                display: none !important;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+        
+        /* Accessibility Focus Styles */
+        *:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary: #0000ff;
+                --secondary: #008000;
+                --accent: #ffa500;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed successfully!</span>
+    </div>
+    
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Loading content...</p>
+    </div>
+    
+    <!-- Voice Assistant -->
+    <div class="voice-assistant" id="voiceAssistant">
+        <i class="fas fa-microphone"></i>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <div class="fab" id="quickActionFab">
+        <i class="fas fa-plus"></i>
+    </div>
+    
+    <!-- Study Timer -->
+    <div class="study-timer" id="studyTimer">
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-controls">
+            <button class="timer-btn start" id="timerStart">Start</button>
+            <button class="timer-btn pause" id="timerPause">Pause</button>
+            <button class="timer-btn stop" id="timerStop">Stop</button>
+        </div>
+    </div>
+    
+    <!-- Main App Dashboard -->
+    <div class="app-container" id="appContainer">
+        <!-- Enhanced Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo-container">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>StudyMaster Pro Max</h1>
+                        <p>Ultimate Learning Platform</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="action-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="action-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <div class="notification-badge">7</div>
+                    </div>
+                    <div class="action-btn" id="profileBtn">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enhanced Search -->
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Ask AI or search topics..." id="searchInput">
+                <div class="search-voice" id="voiceSearch">
+                    <i class="fas fa-microphone"></i>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Welcome back, Dr. Sarah! 👋</div>
+                    <div class="section-subtitle">Ready to continue your learning journey?</div>
+                </div>
+                <div class="action-link" id="dailyGoalBtn">
+                    <span>Today's Goal: 75%</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <!-- Enhanced Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Study Hours</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12% this week</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-value">96.5%</div>
+                    <div class="stat-label">Avg. Score</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+3.2% improvement</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-value">312</div>
+                    <div class="stat-label">Topics Mastered</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+28 this month</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-value">#8</div>
+                    <div class="stat-label">Global Rank</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Moved up 4 spots</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enhanced AI Assistant -->
+            <div class="ai-assistant-card">
+                <div class="ai-header">
+                    <div class="ai-title">
+                        <div class="ai-pulse"></div>
+                        <span>🤖 AI Learning Assistant</span>
+                    </div>
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <div class="ai-message">
+                    "Based on your performance, I recommend focusing on Cardiology today. You've mastered 85% but need practice on ECG interpretation. I've created a personalized study plan."
+                </div>
+                <div class="ai-actions">
+                    <button class="ai-btn primary" id="aiViewPlan">
+                        <i class="fas fa-calendar-check"></i> View Study Plan
+                    </button>
+                    <button class="ai-btn secondary" id="aiGenerateQuiz">
+                        <i class="fas fa-robot"></i> Generate Quiz
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Learning Paths -->
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Active Learning Paths</div>
+                    <div class="section-subtitle">Continue where you left off</div>
+                </div>
+                <div class="action-link" id="viewAllPaths">
+                    <span>View All</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="subjects-grid">
+                <div class="subject-card" data-subject="cardiology">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="subject-name">Cardiology</div>
+                    <div class="subject-progress">85% Mastered • 42/50 Topics</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, #ef4444, #dc2626);"></div>
+                    </div>
+                </div>
+                
+                <div class="subject-card" data-subject="pharmacology">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="subject-name">Pharmacology</div>
+                    <div class="subject-progress">92% Mastered • 46/50 Topics</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%; background: linear-gradient(90deg, #8b5cf6, #7c3aed);"></div>
+                    </div>
+                </div>
+                
+                <div class="subject-card" data-subject="neurology">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="subject-name">Neurology</div>
+                    <div class="subject-progress">78% Mastered • 39/50 Topics</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%; background: linear-gradient(90deg, #0ea5e9, #0284c7);"></div>
+                    </div>
+                </div>
+                
+                <div class="subject-card" data-subject="surgery">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <div class="subject-name">Surgery</div>
+                    <div class="subject-progress">65% Mastered • 32/50 Topics</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%; background: linear-gradient(90deg, #10b981, #059669);"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Smart Practice Tests -->
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Smart Practice Tests</div>
+                    <div class="section-subtitle">AI-generated based on your needs</div>
+                </div>
+                <div class="action-link" id="viewAllTests">
+                    <span>All Tests</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="tests-container">
+                <div class="test-card" id="adaptiveCardioTest">
+                    <div class="test-info">
+                        <h3>Cardiology - Adaptive Challenge</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-robot"></i> AI Adaptive</span>
+                            <span class="test-tag hard">Advanced</span>
+                            <span><i class="fas fa-clock"></i> 60 min</span>
+                        </div>
+                    </div>
+                    <button class="test-action" id="startCardioTest">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                </div>
+                
+                <div class="test-card" id="pharmaMockTest">
+                    <div class="test-info">
+                        <h3>Pharmacology Mock Exam</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-file-medical"></i> Full Length</span>
+                            <span class="test-tag medium">Intermediate</span>
+                            <span><i class="fas fa-clock"></i> 120 min</span>
+                        </div>
+                    </div>
+                    <button class="test-action" id="startPharmaTest">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                </div>
+                
+                <div class="test-card" id="quickRevision">
+                    <div class="test-info">
+                        <h3>Quick Revision - Neurology</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-bolt"></i> Quick Quiz</span>
+                            <span class="test-tag easy">Easy</span>
+                            <span><i class="fas fa-clock"></i> 20 min</span>
+                        </div>
+                    </div>
+                    <button class="test-action" id="startNeuroQuiz">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Study Resources -->
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Study Resources</div>
+                    <div class="section-subtitle">Explore learning materials</div>
+                </div>
+                <div class="action-link" id="viewResources">
+                    <span>More</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="study-categories">
+                <div class="study-category" id="smartFlashcards">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Smart Flashcards</h3>
+                    <p>AI-powered spaced repetition with voice recognition</p>
+                </div>
+                
+                <div class="study-category" id="videoLabs">
+                    <i class="fas fa-vr-cardboard"></i>
+                    <h3>3D Virtual Labs</h3>
+                    <p>Interactive 3D anatomy and surgery simulations</p>
+                </div>
+                
+                <div class="study-category" id="caseStudies">
+                    <i class="fas fa-file-medical-alt"></i>
+                    <h3>Case Studies</h3>
+                    <p>Real patient cases with diagnostic challenges</p>
+                </div>
+                
+                <div class="study-category" id="aiTutor">
+                    <i class="fas fa-robot"></i>
+                    <h3>24/7 AI Tutor</h3>
+                    <p>Instant answers and personalized guidance</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Enhanced Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-screen="dashboard" id="navDashboard">
+                <div class="nav-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-label">Home</div>
+            </div>
+            <div class="nav-item" data-screen="study" id="navStudy">
+                <div class="nav-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="nav-label">Learn</div>
+            </div>
+            <div class="nav-item" data-screen="analytics" id="navAnalytics">
+                <div class="nav-icon">
+                    <i class="fas fa-chart-network"></i>
+                </div>
+                <div class="nav-label">Analytics</div>
+            </div>
+            <div class="nav-item" data-screen="community" id="navCommunity">
+                <div class="nav-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="nav-label">Community</div>
+            </div>
+            <div class="nav-item" data-screen="leaderboard" id="navLeaderboard">
+                <div class="nav-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="nav-label">Rankings</div>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Enhanced Quiz Screen -->
+    <div class="quiz-screen" id="quizScreen">
+        <div class="quiz-header">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="logo-text">
+                    <h4 id="quizSubject">Cardiology Challenge</h4>
+                </div>
+            </div>
+            <div class="quiz-timer" id="quizTimer">
+                <i class="fas fa-clock"></i>
+                <span id="timer">60:00</span>
+            </div>
+        </div>
+        
+        <div class="quiz-progress-container">
+            <div class="quiz-progress-label">
+                <span id="quizCounter">Question 1/25</span>
+                <span id="quizScore">Score: 0</span>
+            </div>
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quizProgressBar"></div>
+            </div>
+        </div>
+        
+        <div class="quiz-question" id="quizQuestion">
+            Loading question...
+        </div>
+        
+        <div class="quiz-options" id="quizOptions">
+            <!-- Options populated by JavaScript -->
+        </div>
+        
+        <div class="quiz-actions">
+            <button class="quiz-btn quiz-prev" id="quizPrev">
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button class="quiz-btn quiz-next" id="quizNext">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Enhanced Results Screen -->
+    <div class="results-screen" id="resultsScreen">
+        <div class="results-icon" id="resultsIcon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+            <i class="fas fa-trophy"></i>
+        </div>
+        
+        <div class="results-score" id="finalScore">92%</div>
+        <div class="results-title" id="resultsTitle">Outstanding Performance!</div>
+        <div class="results-subtitle" id="resultsSubtitle">
+            You scored higher than 95% of medical students. Your cardiology knowledge is exceptional.
+        </div>
+        
+        <div class="results-stats">
+            <div class="result-stat">
+                <div class="result-stat-value" id="correctAnswers">23</div>
+                <div class="result-stat-label">Correct Answers</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-stat-value" id="accuracyRate">92%</div>
+                <div class="result-stat-label">Accuracy Rate</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-stat-value" id="timeTaken">42:30</div>
+                <div class="result-stat-label">Time Taken</div>
+            </div>
+        </div>
+        
+        <div class="results-actions">
+            <button class="results-btn primary" id="detailedAnalytics">
+                <i class="fas fa-chart-bar"></i> View Detailed Analytics
+            </button>
+            <button class="results-btn secondary" id="reviewAnswers">
+                <i class="fas fa-search"></i> Review Answers
+            </button>
+            <button class="results-btn secondary" id="homeFromResults">
+                <i class="fas fa-home"></i> Back to Home
+            </button>
+        </div>
+    </div>
+    
+    <!-- Enhanced Profile Screen -->
+    <div class="profile-screen" id="profileScreen">
+        <div class="profile-header">
+            <div class="profile-level">Level 42 • Pro Max</div>
+            <div class="profile-avatar">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div class="profile-info">
+                <h2>Dr. Sarah Khan, MD</h2>
+                <p>Cardiology Resident • 856 Day Streak</p>
+            </div>
+        </div>
+        
+        <div class="profile-stats">
+            <div class="result-stat">
+                <div class="result-stat-value">156</div>
+                <div class="result-stat-label">Study Hours</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-stat-value">96.5%</div>
+                <div class="result-stat-label">Avg Score</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-stat-value">#8</div>
+                <div class="result-stat-label">Global Rank</div>
+            </div>
+        </div>
+        
+        <div class="profile-menu">
+            <div class="menu-item" id="editProfile">
+                <div class="menu-icon">
+                    <i class="fas fa-user-edit"></i>
+                </div>
+                <div class="menu-text">Edit Profile</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="studyAnalytics">
+                <div class="menu-icon">
+                    <i class="fas fa-chart-network"></i>
+                </div>
+                <div class="menu-text">Advanced Analytics</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="achievementsGallery">
+                <div class="menu-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <div class="menu-text">Achievements Gallery</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="studyPlans">
+                <div class="menu-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="menu-text">AI Study Plans</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="certifications">
+                <div class="menu-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="menu-text">Certifications</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="notificationsSettings">
+                <div class="menu-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="menu-text">Notifications</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+                <div class="notification-badge">7</div>
+            </div>
+            <div class="menu-item" id="aiTutorSessions">
+                <div class="menu-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="menu-text">AI Tutor History</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="studyGroups">
+                <div class="menu-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="menu-text">Study Groups</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="appSettings">
+                <div class="menu-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <div class="menu-text">App Settings</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="helpCenter">
+                <div class="menu-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="menu-text">24/7 Help Center</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+            <div class="menu-item" id="logout">
+                <div class="menu-icon">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <div class="menu-text">Log Out</div>
+                <i class="fas fa-chevron-right" style="color: #cbd5e1;"></i>
+            </div>
+        </div>
+        
+        <div style="padding: 0 20px 40px;">
+            <button class="test-action" style="width: 100%; padding: 18px;" id="upgradeToUltimate">
+                <i class="fas fa-crown"></i> Upgrade to Ultimate Plan
+            </button>
+        </div>
+    </div>
+    
+    <!-- Enhanced Study Screen -->
+    <div class="study-screen" id="studyScreen">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Learning Hub</h1>
+                    <p>Explore All Resources</p>
+                </div>
+                <div class="action-btn" id="backFromStudy">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Interactive Learning</div>
+                    <div class="section-subtitle">Choose your learning method</div>
+                </div>
+            </div>
+            
+            <div class="study-categories">
+                <div class="study-category" id="smartFlashcardsFull">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Smart Flashcards</h3>
+                    <p>AI-powered spaced repetition with voice recognition</p>
+                </div>
+                
+                <div class="study-category" id="virtualLabs">
+                    <i class="fas fa-vr-cardboard"></i>
+                    <h3>3D Virtual Labs</h3>
+                    <p>Interactive 3D anatomy and surgery simulations</p>
+                </div>
+                
+                <div class="study-category" id="caseStudiesFull">
+                    <i class="fas fa-file-medical-alt"></i>
+                    <h3>Case Studies</h3>
+                    <p>Real patient cases with diagnostic challenges</p>
+                </div>
+                
+                <div class="study-category" id="videoLibrary">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Library</h3>
+                    <p>HD lectures from world-renowned professors</p>
+                </div>
+                
+                <div class="study-category" id="questionBank">
+                    <i class="fas fa-database"></i>
+                    <h3>Question Bank</h3>
+                    <p>50,000+ questions with detailed explanations</p>
+                </div>
+                
+                <div class="study-category" id="aiTutorFull">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Tutor Sessions</h3>
+                    <p>24/7 personalized tutoring and doubt solving</p>
+                </div>
+                
+                <div class="study-category" id="studyPlansFull">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Study Plans</h3>
+                    <p>Customized daily/weekly study schedules</p>
+                </div>
+                
+                <div class="study-category" id="mockExamsFull">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Mock Exams</h3>
+                    <p>Full-length simulated exams with performance tracking</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Enhanced Analytics Screen -->
+    <div class="analytics-screen" id="analyticsScreen">
+        <div class="analytics-header">
+            <h1 class="analytics-title">Advanced Analytics</h1>
+            <p class="analytics-subtitle">Track your learning journey</p>
+        </div>
+        
+        <main class="main-content">
+            <div class="analytics-chart">
+                <div class="chart-header">
+                    <div class="chart-title">Performance Trends</div>
+                    <div class="chart-period">Last 30 Days</div>
+                </div>
+                <div id="performanceChart">
+                    <!-- Chart would be implemented with a library in production -->
+                    <div style="height: 200px; background: #f1f5f9; border-radius: 10px; display: flex; align-items: flex-end; padding: 20px; gap: 10px;">
+                        <div style="flex: 1; background: #7c3aed; border-radius: 5px; height: 70%;"></div>
+                        <div style="flex: 1; background: #7c3aed; border-radius: 5px; height: 85%;"></div>
+                        <div style="flex: 1; background: #7c3aed; border-radius: 5px; height: 65%;"></div>
+                        <div style="flex: 1; background: #7c3aed; border-radius: 5px; height: 92%;"></div>
+                        <div style="flex: 1; background: #7c3aed; border-radius: 5px; height: 78%;"></div>
+                        <div style="flex: 1; background: #7c3aed; border-radius: 5px; height: 95%;"></div>
+                        <div style="flex: 1; background: #7c3aed; border-radius: 5px; height: 88%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header" style="margin: 30px 0 20px;">
+                <div>
+                    <div class="section-title">Subject Analytics</div>
+                    <div class="section-subtitle">Detailed performance breakdown</div>
+                </div>
+            </div>
+            
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="subject-name">Cardiology</div>
+                    <div class="subject-progress">85% Mastery • +12% this month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, #ef4444, #dc2626);"></div>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="subject-name">Pharmacology</div>
+                    <div class="subject-progress">92% Mastery • +8% this month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%; background: linear-gradient(90deg, #8b5cf6, #7c3aed);"></div>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="subject-name">Neurology</div>
+                    <div class="subject-progress">78% Mastery • +15% this month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%; background: linear-gradient(90deg, #0ea5e9, #0284c7);"></div>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <div class="subject-name">Surgery</div>
+                    <div class="subject-progress">65% Mastery • +5% this month</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%; background: linear-gradient(90deg, #10b981, #059669);"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ai-assistant-card">
+                <div class="ai-header">
+                    <div class="ai-title">
+                        <div class="ai-pulse"></div>
+                        <span>📊 AI Insights</span>
+                    </div>
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="ai-message">
+                    "Your cardiology performance is exceptional (95th percentile). Focus on surgery topics - I've identified 12 areas for improvement."
+                </div>
+                <div class="ai-actions">
+                    <button class="ai-btn primary" id="viewWeaknesses">
+                        <i class="fas fa-search"></i> View Weaknesses
+                    </button>
+                    <button class="ai-btn secondary" id="generateReport">
+                        <i class="fas fa-download"></i> Download Report
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Enhanced Community Screen -->
+    <div class="community-screen" id="communityScreen">
+        <div class="community-header">
+            <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 10px;">Study Community</h1>
+            <p>Connect, Collaborate, Conquer Together</p>
+            <div class="community-stats">
+                <div class="community-stat">
+                    <div class="community-stat-value">8.7K</div>
+                    <div class="community-stat-label">Active Learners</div>
+                </div>
+                <div class="community-stat">
+                    <div class="community-stat-value">512</div>
+                    <div class="community-stat-label">Study Groups</div>
+                </div>
+                <div class="community-stat">
+                    <div class="community-stat-value">24.9K</div>
+                    <div class="community-stat-label">Discussions</div>
+                </div>
+            </div>
+        </div>
+        
+        <main class="main-content">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Live Discussions</div>
+                    <div class="section-subtitle">Join trending conversations</div>
+                </div>
+            </div>
+            
+            <div class="tests-container">
+                <div class="test-card" id="discussion1">
+                    <div class="test-info">
+                        <h3>Cardiology ECG Interpretation</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-user-md"></i> Dr. Ahmed Raza</span>
+                            <span class="test-tag easy">Live Now</span>
+                            <span><i class="fas fa-comment"></i> 142 replies</span>
+                        </div>
+                    </div>
+                    <button class="test-action">
+                        <i class="fas fa-comments"></i> Join
+                    </button>
+                </div>
+                
+                <div class="test-card" id="discussion2">
+                    <div class="test-info">
+                        <h3>Pharmacology Study Group</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-users"></i> 24 Members</span>
+                            <span class="test-tag medium">Starting in 1h</span>
+                            <span><i class="fas fa-calendar"></i> Weekly</span>
+                        </div>
+                    </div>
+                    <button class="test-action">
+                        <i class="fas fa-plus"></i> Join Group
+                    </button>
+                </div>
+                
+                <div class="test-card" id="discussion3">
+                    <div class="test-info">
+                        <h3>Neurology Case Analysis</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-user-md"></i> Senior Resident</span>
+                            <span class="test-tag hard">Expert Level</span>
+                            <span><i class="fas fa-star"></i> 4.9/5</span>
+                        </div>
+                    </div>
+                    <button class="test-action">
+                        <i class="fas fa-eye"></i> View Case
+                    </button>
+                </div>
+            </div>
+            
+            <button class="test-action" style="width: 100%; margin-top: 20px; padding: 18px;" id="createDiscussion">
+                <i class="fas fa-plus-circle"></i> Start New Discussion
+            </button>
+        </main>
+    </div>
+    
+    <!-- Enhanced Leaderboard Screen -->
+    <div class="leaderboard-screen" id="leaderboardScreen">
+        <div class="leaderboard-header">
+            <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 10px;">Global Leaderboard</h1>
+            <p>Top Performers This Month</p>
+        </div>
+        
+        <div class="leaderboard-tabs">
+            <div class="leaderboard-tab active" data-tab="global">Global</div>
+            <div class="leaderboard-tab" data-tab="friends">Friends</div>
+            <div class="leaderboard-tab" data-tab="specialty">By Specialty</div>
+            <div class="leaderboard-tab" data-tab="weekly">Weekly</div>
+        </div>
+        
+        <main class="main-content">
+            <div class="tests-container" id="leaderboardList">
+                <div class="test-card" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.1));">
+                    <div class="test-info">
+                        <h3 style="color: #d97706;">🏆 1. Dr. Alex Chen</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-chart-line"></i> 98.7% Avg Score</span>
+                            <span><i class="fas fa-clock"></i> 186 hours</span>
+                            <span><i class="fas fa-trophy"></i> Cardiology</span>
+                        </div>
+                    </div>
+                    <div class="achievement-badge">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                </div>
+                
+                <div class="test-card" style="background: linear-gradient(135deg, rgba(148, 163, 184, 0.1), rgba(100, 116, 139, 0.1));">
+                    <div class="test-info">
+                        <h3 style="color: #64748b;">🥈 2. Dr. Maria Garcia</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-chart-line"></i> 97.3% Avg Score</span>
+                            <span><i class="fas fa-clock"></i> 172 hours</span>
+                            <span><i class="fas fa-trophy"></i> Surgery</span>
+                        </div>
+                    </div>
+                    <div class="achievement-badge" style="background: linear-gradient(135deg, #94a3b8, #64748b);">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+                
+                <div class="test-card" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.1));">
+                    <div class="test-info">
+                        <h3 style="color: #ea580c;">🥉 3. Dr. James Wilson</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-chart-line"></i> 96.9% Avg Score</span>
+                            <span><i class="fas fa-clock"></i> 168 hours</span>
+                            <span><i class="fas fa-trophy"></i> Neurology</span>
+                        </div>
+                    </div>
+                    <div class="achievement-badge" style="background: linear-gradient(135deg, #f97316, #ea580c);">
+                        <i class="fas fa-award"></i>
+                    </div>
+                </div>
+                
+                <div class="test-card" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(109, 40, 217, 0.1)); border: 2px solid #7c3aed;">
+                    <div class="test-info">
+                        <h3 style="color: #7c3aed;">8. You (Dr. Sarah Khan)</h3>
+                        <div class="test-meta">
+                            <span><i class="fas fa-chart-line"></i> 96.5% Avg Score</span>
+                            <span><i class="fas fa-clock"></i> 156 hours</span>
+                            <span><i class="fas fa-arrow-up"></i> Moved up 4 spots</span>
+                        </div>
+                    </div>
+                    <div class="achievement-badge" style="background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ai-assistant-card">
+                <div class="ai-header">
+                    <div class="ai-title">
+                        <div class="ai-pulse"></div>
+                        <span>🏅 Monthly Challenge</span>
+                    </div>
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="ai-message">
+                    "Complete 20 hours of study this week to earn the 'Elite Scholar' badge and move into top 5 ranking!"
+                </div>
+                <div class="ai-actions">
+                    <button class="ai-btn primary" id="joinMonthlyChallenge">
+                        <i class="fas fa-flag-checkered"></i> Join Challenge
+                    </button>
+                    <button class="ai-btn secondary" id="viewRewards">
+                        <i class="fas fa-gift"></i> View Rewards
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Enhanced Flashcard Screen -->
+    <div class="flashcard-screen" id="flashcardScreen">
+        <div class="flashcard" id="flashcard">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-category" id="flashcardCategory">Cardiology</div>
+                    <div class="flashcard-term" id="flashcardTerm">Myocardial Infarction</div>
+                    <div class="flashcard-hint">Click or say "flip" to reveal definition</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-definition" id="flashcardDefinition">
+                        A myocardial infarction (heart attack) occurs when blood flow decreases or stops to a part of the heart, causing damage to the heart muscle. The most common symptom is chest pain or discomfort which may travel to the shoulder, arm, back, neck, or jaw.
+                    </div>
+                    <div class="flashcard-example" id="flashcardExample">
+                        ECG Findings: ST elevation in contiguous leads, pathological Q waves, T wave inversion.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flashcard-actions">
+            <button class="flashcard-btn flashcard-again" id="flashcardAgain">
+                <i class="fas fa-redo"></i> Again
+            </button>
+            <button class="flashcard-btn flashcard-flip" id="flashcardFlip">
+                <i class="fas fa-sync"></i> Flip
+            </button>
+            <button class="flashcard-btn flashcard-next" id="flashcardNext">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ========== ENHANCED APP STATE & DATA ==========
+        const appState = {
+            currentScreen: 'dashboard',
+            theme: 'light',
+            user: {
+                id: 'user_001',
+                name: 'Dr. Sarah Khan',
+                title: 'Cardiology Resident',
+                level: 42,
+                streak: 856,
+                stats: {
+                    studyHours: 156,
+                    avgScore: 96.5,
+                    topicsMastered: 312,
+                    globalRank: 8,
+                    dailyGoal: 75,
+                    weeklyProgress: 12,
+                    monthlyImprovement: 3.2
+                },
+                achievements: [
+                    { id: 'ach_001', name: 'Elite Scholar', icon: 'fas fa-crown', earned: true },
+                    { id: 'ach_002', name: '100-Day Streak', icon: 'fas fa-fire', earned: true },
+                    { id: 'ach_003', name: 'Top 10 Global', icon: 'fas fa-trophy', earned: true },
+                    { id: 'ach_004', name: 'Perfect Score', icon: 'fas fa-star', earned: false }
+                ]
+            },
+            quiz: {
+                active: false,
+                type: null,
+                currentQuestion: 0,
+                score: 0,
+                totalQuestions: 25,
+                questions: [],
+                userAnswers: [],
+                startTime: null,
+                timer: null,
+                timeLeft: 60 * 60, // 60 minutes in seconds
+                adaptive: true,
+                difficulty: 'medium'
+            },
+            flashcards: {
+                activeDeck: 'cardiology',
+                currentIndex: 0,
+                decks: {
+                    cardiology: [
+                        {
+                            term: 'Myocardial Infarction',
+                            definition: 'A myocardial infarction (heart attack) occurs when blood flow decreases or stops to a part of the heart, causing damage to the heart muscle. The most common symptom is chest pain or discomfort which may travel to the shoulder, arm, back, neck, or jaw.',
+                            example: 'ECG Findings: ST elevation in contiguous leads, pathological Q waves, T wave inversion.',
+                            category: 'Cardiology',
+                            difficulty: 'hard'
+                        },
+                        {
+                            term: 'Angina Pectoris',
+                            definition: 'Chest pain or discomfort caused by reduced blood flow to the heart muscle. Typically described as squeezing, pressure, heaviness, tightness or pain in the chest.',
+                            example: 'Stable angina occurs predictably with exertion, unstable angina occurs at rest.',
+                            category: 'Cardiology',
+                            difficulty: 'medium'
+                        },
+                        {
+                            term: 'Arrhythmia',
+                            definition: 'A condition in which the heart beats with an irregular or abnormal rhythm. Can be too fast (tachycardia), too slow (bradycardia), or irregular.',
+                            example: 'Atrial fibrillation is the most common type of serious arrhythmia.',
+                            category: 'Cardiology',
+                            difficulty: 'medium'
+                        }
+                    ]
+                }
+            },
+            voice: {
+                active: false,
+                listening: false,
+                recognition: null
+            },
+            timer: {
+                active: false,
+                mode: 'pomodoro', // pomodoro, custom, focus
+                time: 25 * 60, // 25 minutes
+                interval: null
+            },
+            notifications: [
+                { id: 'notif_001', type: 'achievement', title: 'New Achievement Unlocked!', message: 'You earned the "Rising Star" badge', read: false, time: '2 hours ago' },
+                { id: 'notif_002', type: 'challenge', title: 'Weekly Challenge Started', message: 'Complete 20 study hours this week', read: false, time: '1 day ago' },
+                { id: 'notif_003', type: 'ai', title: 'AI Study Plan Ready', message: 'Your personalized cardiology plan is ready', read: true, time: '2 days ago' }
+            ]
+        };
+
+        // Enhanced quiz data with medical questions
+        const quizData = {
+            cardiology: [
+                {
+                    question: "Which of the following ECG findings is most specific for acute myocardial infarction?",
+                    options: [
+                        "ST segment elevation in contiguous leads",
+                        "Prolonged PR interval",
+                        "Left axis deviation",
+                        "Right bundle branch block"
+                    ],
+                    correct: 0,
+                    explanation: "ST segment elevation in contiguous leads is the most specific ECG finding for acute myocardial infarction.",
+                    difficulty: "hard",
+                    topic: "ECG Interpretation"
+                },
+                {
+                    question: "What is the first-line treatment for stable angina?",
+                    options: [
+                        "Sublingual nitroglycerin",
+                        "Aspirin",
+                        "Beta-blockers",
+                        "Calcium channel blockers"
+                    ],
+                    correct: 0,
+                    explanation: "Sublingual nitroglycerin is the first-line treatment for acute relief of stable angina.",
+                    difficulty: "medium",
+                    topic: "Angina Management"
+                },
+                {
+                    question: "Which medication class is contraindicated in heart failure with reduced ejection fraction?",
+                    options: [
+                        "Non-dihydropyridine calcium channel blockers",
+                        "ACE inhibitors",
+                        "Beta-blockers",
+                        "Diuretics"
+                    ],
+                    correct: 0,
+                    explanation: "Non-dihydropyridine calcium channel blockers are contraindicated in heart failure with reduced ejection fraction.",
+                    difficulty: "hard",
+                    topic: "Pharmacology"
+                }
+            ],
+            pharmacology: [
+                {
+                    question: "What is the mechanism of action of aspirin in cardiovascular disease?",
+                    options: [
+                        "Irreversible inhibition of platelet COX-1",
+                        "Reversible inhibition of platelet COX-2",
+                        "Inhibition of thromboxane A2 synthase",
+                        "Activation of plasminogen"
+                    ],
+                    correct: 0,
+                    explanation: "Aspirin irreversibly inhibits platelet COX-1, preventing thromboxane A2 synthesis and platelet aggregation.",
+                    difficulty: "medium",
+                    topic: "Antiplatelet Therapy"
+                },
+                {
+                    question: "Which statin has the longest half-life?",
+                    options: [
+                        "Rosuvastatin",
+                        "Atorvastatin",
+                        "Simvastatin",
+                        "Pravastatin"
+                    ],
+                    correct: 0,
+                    explanation: "Rosuvastatin has the longest half-life among statins (approximately 19 hours).",
+                    difficulty: "hard",
+                    topic: "Lipid Management"
+                }
+            ]
+        };
+
+        // ========== ENHANCED DOM ELEMENTS ==========
+        const elements = {
+            // Main containers
+            appContainer: document.getElementById('appContainer'),
+            quizScreen: document.getElementById('quizScreen'),
+            resultsScreen: document.getElementById('resultsScreen'),
+            profileScreen: document.getElementById('profileScreen'),
+            studyScreen: document.getElementById('studyScreen'),
+            analyticsScreen: document.getElementById('analyticsScreen'),
+            communityScreen: document.getElementById('communityScreen'),
+            leaderboardScreen: document.getElementById('leaderboardScreen'),
+            flashcardScreen: document.getElementById('flashcardScreen'),
+            
+            // Header elements
+            themeToggle: document.getElementById('themeToggle'),
+            notificationBtn: document.getElementById('notificationBtn'),
+            profileBtn: document.getElementById('profileBtn'),
+            searchInput: document.getElementById('searchInput'),
+            voiceSearch: document.getElementById('voiceSearch'),
+            
+            // Dashboard elements
+            dailyGoalBtn: document.getElementById('dailyGoalBtn'),
+            aiViewPlan: document.getElementById('aiViewPlan'),
+            aiGenerateQuiz: document.getElementById('aiGenerateQuiz'),
+            viewAllPaths: document.getElementById('viewAllPaths'),
+            viewAllTests: document.getElementById('viewAllTests'),
+            viewResources: document.getElementById('viewResources'),
+            
+            // Test buttons
+            startCardioTest: document.getElementById('startCardioTest'),
+            startPharmaTest: document.getElementById('startPharmaTest'),
+            startNeuroQuiz: document.getElementById('startNeuroQuiz'),
+            
+            // Navigation
+            navItems: document.querySelectorAll('.nav-item'),
+            backFromStudy: document.getElementById('backFromStudy'),
+            
+            // Quiz elements
+            quizSubject: document.getElementById('quizSubject'),
+            quizTimer: document.getElementById('quizTimer'),
+            timer: document.getElementById('timer'),
+            quizCounter: document.getElementById('quizCounter'),
+            quizScore: document.getElementById('quizScore'),
+            quizProgressBar: document.getElementById('quizProgressBar'),
+            quizQuestion: document.getElementById('quizQuestion'),
+            quizOptions: document.getElementById('quizOptions'),
+            quizPrev: document.getElementById('quizPrev'),
+            quizNext: document.getElementById('quizNext'),
+            
+            // Results elements
+            resultsIcon: document.getElementById('resultsIcon'),
+            finalScore: document.getElementById('finalScore'),
+            resultsTitle: document.getElementById('resultsTitle'),
+            resultsSubtitle: document.getElementById('resultsSubtitle'),
+            correctAnswers: document.getElementById('correctAnswers'),
+            accuracyRate: document.getElementById('accuracyRate'),
+            timeTaken: document.getElementById('timeTaken'),
+            detailedAnalytics: document.getElementById('detailedAnalytics'),
+            reviewAnswers: document.getElementById('reviewAnswers'),
+            homeFromResults: document.getElementById('homeFromResults'),
+            
+            // Flashcard elements
+            flashcard: document.getElementById('flashcard'),
+            flashcardCategory: document.getElementById('flashcardCategory'),
+            flashcardTerm: document.getElementById('flashcardTerm'),
+            flashcardDefinition: document.getElementById('flashcardDefinition'),
+            flashcardExample: document.getElementById('flashcardExample'),
+            flashcardAgain: document.getElementById('flashcardAgain'),
+            flashcardFlip: document.getElementById('flashcardFlip'),
+            flashcardNext: document.getElementById('flashcardNext'),
+            
+            // Voice Assistant
+            voiceAssistant: document.getElementById('voiceAssistant'),
+            
+            // FAB
+            quickActionFab: document.getElementById('quickActionFab'),
+            
+            // Timer
+            studyTimer: document.getElementById('studyTimer'),
+            timerDisplay: document.getElementById('timerDisplay'),
+            timerStart: document.getElementById('timerStart'),
+            timerPause: document.getElementById('timerPause'),
+            timerStop: document.getElementById('timerStop'),
+            
+            // Utility
+            toast: document.getElementById('toast'),
+            toastMessage: document.getElementById('toastMessage'),
+            loadingSpinner: document.getElementById('loadingSpinner')
+        };
+
+        // ========== ENHANCED UTILITY FUNCTIONS ==========
+        function showToast(message, type = 'info', duration = 3000) {
+            elements.toastMessage.textContent = message;
+            
+            // Set styling based on type
+            const colors = {
+                success: { border: '#10b981', icon: 'fa-check-circle' },
+                error: { border: '#ef4444', icon: 'fa-exclamation-circle' },
+                warning: { border: '#f59e0b', icon: 'fa-exclamation-triangle' },
+                info: { border: '#7c3aed', icon: 'fa-info-circle' }
+            };
+            
+            const config = colors[type] || colors.info;
+            elements.toast.style.borderLeftColor = config.border;
+            elements.toast.querySelector('i').className = `fas ${config.icon}`;
+            elements.toast.querySelector('i').style.color = config.border;
+            
+            // Show with animation
+            elements.toast.classList.add('show');
+            
+            // Auto-hide
+            setTimeout(() => {
+                elements.toast.classList.remove('show');
+            }, duration);
+        }
+
+        function showLoading(message = 'Loading content...') {
+            elements.loadingSpinner.querySelector('p').textContent = message;
+            elements.loadingSpinner.style.display = 'flex';
+        }
+
+        function hideLoading() {
+            elements.loadingSpinner.style.display = 'none';
+        }
+
+        function simulateLoading(callback, duration = 1000, message = 'Loading...') {
+            showLoading(message);
+            setTimeout(() => {
+                hideLoading();
+                if (callback) callback();
+            }, duration);
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // ========== ENHANCED SCREEN MANAGEMENT ==========
+        function showScreen(screen) {
+            // Hide all screens
+            const screens = [
+                'appContainer', 'quizScreen', 'resultsScreen', 'profileScreen', 
+                'studyScreen', 'analyticsScreen', 'communityScreen', 
+                'leaderboardScreen', 'flashcardScreen'
+            ];
+            
+            screens.forEach(screenId => {
+                const element = document.getElementById(screenId);
+                if (element) element.style.display = 'none';
+            });
+            
+            // Update app state
+            appState.currentScreen = screen;
+            
+            // Show the requested screen
+            const screenMap = {
+                'dashboard': 'appContainer',
+                'quiz': 'quizScreen',
+                'results': 'resultsScreen',
+                'profile': 'profileScreen',
+                'study': 'studyScreen',
+                'analytics': 'analyticsScreen',
+                'community': 'communityScreen',
+                'leaderboard': 'leaderboardScreen',
+                'flashcards': 'flashcardScreen'
+            };
+            
+            if (screenMap[screen]) {
+                document.getElementById(screenMap[screen]).style.display = 'flex';
+                if (screen === 'dashboard') {
+                    document.getElementById('appContainer').style.display = 'block';
+                }
+            }
+            
+            // Update navigation highlighting
+            elements.navItems.forEach(item => {
+                if (item.getAttribute('data-screen') === screen) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Update header title based on screen
+            updateHeaderForScreen(screen);
+        }
+
+        function updateHeaderForScreen(screen) {
+            // In a real app, update header titles dynamically
+        }
+
+        // ========== ENHANCED QUIZ SYSTEM ==========
+        function startQuiz(type) {
+            appState.quiz.active = true;
+            appState.quiz.type = type;
+            appState.quiz.currentQuestion = 0;
+            appState.quiz.score = 0;
+            appState.quiz.questions = [...quizData[type]];
+            appState.quiz.userAnswers = [];
+            appState.quiz.startTime = new Date();
+            appState.quiz.timeLeft = 60 * 60; // Reset to 60 minutes
+            
+            // Set quiz subject
+            const quizNames = {
+                cardiology: 'Cardiology Challenge',
+                pharmacology: 'Pharmacology Exam',
+                neurology: 'Neurology Quiz'
+            };
+            elements.quizSubject.textContent = quizNames[type] || 'Smart Quiz';
+            
+            // Start timer
+            startQuizTimer();
+            
+            // Load first question
+            loadQuizQuestion();
+            
+            // Show quiz screen
+            showScreen('quiz');
+            
+            showToast('Quiz started! Good luck! 🚀', 'info');
+        }
+
+        function startQuizTimer() {
+            if (appState.quiz.timer) {
+                clearInterval(appState.quiz.timer);
+            }
+            
+            updateQuizTimerDisplay();
+            
+            appState.quiz.timer = setInterval(() => {
+                appState.quiz.timeLeft--;
+                updateQuizTimerDisplay();
+                
+                if (appState.quiz.timeLeft <= 0) {
+                    clearInterval(appState.quiz.timer);
+                    finishQuiz();
+                    showToast('Time\'s up! Quiz completed.', 'warning');
+                }
+            }, 1000);
+        }
+
+        function updateQuizTimerDisplay() {
+            elements.timer.textContent = formatTime(appState.quiz.timeLeft);
+            
+            // Change color based on time
+            if (appState.quiz.timeLeft < 300) { // 5 minutes
+                elements.quizTimer.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                elements.quizTimer.style.color = 'white';
+            } else if (appState.quiz.timeLeft < 600) { // 10 minutes
+                elements.quizTimer.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
+                elements.quizTimer.style.color = 'white';
+            }
+        }
+
+        function loadQuizQuestion() {
+            const questionData = appState.quiz.questions[appState.quiz.currentQuestion];
+            
+            // Update counters
+            elements.quizCounter.textContent = `Question ${appState.quiz.currentQuestion + 1}/${appState.quiz.questions.length}`;
+            elements.quizScore.textContent = `Score: ${appState.quiz.score}`;
+            
+            // Update progress bar
+            const progressPercentage = ((appState.quiz.currentQuestion + 1) / appState.quiz.questions.length) * 100;
+            elements.quizProgressBar.style.width = `${progressPercentage}%`;
+            
+            // Set question
+            elements.quizQuestion.textContent = questionData.question;
+            
+            // Clear and create options
+            elements.quizOptions.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.dataset.index = index;
+                
+                // Check for existing answer
+                const userAnswer = appState.quiz.userAnswers[appState.quiz.currentQuestion];
+                if (userAnswer) {
+                    if (index === userAnswer.selected) {
+                        optionElement.classList.add('selected');
+                        if (userAnswer.correct) {
+                            optionElement.classList.add('correct');
+                        } else {
+                            optionElement.classList.add('incorrect');
+                        }
+                    }
+                    if (index === questionData.correct && userAnswer.selected !== questionData.correct) {
+                        optionElement.classList.add('correct');
+                    }
+                }
+                
+                optionElement.addEventListener('click', () => selectQuizOption(index));
+                elements.quizOptions.appendChild(optionElement);
+            });
+            
+            // Update button states
+            elements.quizPrev.disabled = appState.quiz.currentQuestion === 0;
+            elements.quizPrev.style.opacity = appState.quiz.currentQuestion === 0 ? '0.5' : '1';
+            
+            const isLastQuestion = appState.quiz.currentQuestion === appState.quiz.questions.length - 1;
+            elements.quizNext.innerHTML = isLastQuestion ? 
+                'Finish <i class="fas fa-flag-checkered"></i>' : 
+                'Next <i class="fas fa-arrow-right"></i>';
+        }
+
+        function selectQuizOption(optionIndex) {
+            if (appState.quiz.userAnswers[appState.quiz.currentQuestion]) return;
+            
+            const questionData = appState.quiz.questions[appState.quiz.currentQuestion];
+            const isCorrect = optionIndex === questionData.correct;
+            
+            // Store answer
+            appState.quiz.userAnswers[appState.quiz.currentQuestion] = {
+                selected: optionIndex,
+                correct: isCorrect,
+                explanation: questionData.explanation,
+                topic: questionData.topic
+            };
+            
+            // Update score
+            if (isCorrect) {
+                appState.quiz.score++;
+                elements.quizScore.textContent = `Score: ${appState.quiz.score}`;
+            }
+            
+            // Update UI
+            const options = elements.quizOptions.querySelectorAll('.quiz-option');
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                if (index === optionIndex) {
+                    option.classList.add('selected');
+                    if (isCorrect) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                }
+                if (index === questionData.correct && !isCorrect) {
+                    option.classList.add('correct');
+                }
+            });
+            
+            // Auto-advance after delay
+            setTimeout(() => {
+                if (appState.quiz.currentQuestion < appState.quiz.questions.length - 1) {
+                    appState.quiz.currentQuestion++;
+                    loadQuizQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 1500);
+        }
+
+        function finishQuiz() {
+            // Clear timer
+            if (appState.quiz.timer) {
+                clearInterval(appState.quiz.timer);
+                appState.quiz.timer = null;
+            }
+            
+            // Calculate results
+            const endTime = new Date();
+            const timeDiff = (endTime - appState.quiz.startTime) / 1000;
+            const accuracy = (appState.quiz.score / appState.quiz.questions.length) * 100;
+            
+            // Update results screen
+            elements.finalScore.textContent = `${Math.round(accuracy)}%`;
+            elements.correctAnswers.textContent = appState.quiz.score;
+            elements.accuracyRate.textContent = `${Math.round(accuracy)}%`;
+            elements.timeTaken.textContent = formatTime(timeDiff);
+            
+            // Set results message based on accuracy
+            let title = '', subtitle = '', iconColor = '';
+            if (accuracy >= 90) {
+                title = 'Outstanding Performance!';
+                subtitle = 'You scored higher than 95% of medical students. Exceptional work!';
+                iconColor = 'linear-gradient(135deg, #f59e0b, #d97706)';
+            } else if (accuracy >= 75) {
+                title = 'Great Job!';
+                subtitle = 'Solid performance. Keep up the good work!';
+                iconColor = 'linear-gradient(135deg, #10b981, #059669)';
+            } else if (accuracy >= 60) {
+                title = 'Good Effort!';
+                subtitle = 'You passed! Review the topics for improvement.';
+                iconColor = 'linear-gradient(135deg, #0ea5e9, #0284c7)';
+            } else {
+                title = 'Keep Practicing!';
+                subtitle = 'Review the material and try again. You\'ll do better next time!';
+                iconColor = 'linear-gradient(135deg, #ef4444, #dc2626)';
+            }
+            
+            elements.resultsTitle.textContent = title;
+            elements.resultsSubtitle.textContent = subtitle;
+            elements.resultsIcon.style.background = iconColor;
+            
+            // Update user stats
+            appState.user.stats.avgScore = (appState.user.stats.avgScore + accuracy) / 2;
+            appState.user.stats.studyHours += 0.5;
+            
+            // Show results screen
+            showScreen('results');
+            showToast(`Quiz completed! Accuracy: ${Math.round(accuracy)}%`, 'success');
+        }
+
+        // ========== ENHANCED FLASHCARD SYSTEM ==========
+        function updateFlashcard() {
+            const deck = appState.flashcards.decks[appState.flashcards.activeDeck];
+            const card = deck[appState.flashcards.currentIndex];
+            
+            elements.flashcardCategory.textContent = card.category;
+            elements.flashcardTerm.textContent = card.term;
+            elements.flashcardDefinition.textContent = card.definition;
+            elements.flashcardExample.textContent = card.example;
+            
+            elements.flashcard.classList.remove('flipped');
+        }
+
+        function nextFlashcard() {
+            const deck = appState.flashcards.decks[appState.flashcards.activeDeck];
+            appState.flashcards.currentIndex = (appState.flashcards.currentIndex + 1) % deck.length;
+            updateFlashcard();
+        }
+
+        // ========== ENHANCED VOICE ASSISTANT ==========
+        function initVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                appState.voice.recognition = new SpeechRecognition();
+                appState.voice.recognition.continuous = false;
+                appState.voice.recognition.interimResults = false;
+                
+                appState.voice.recognition.onstart = () => {
+                    appState.voice.listening = true;
+                    elements.voiceAssistant.classList.add('listening');
+                    showToast('Listening... Speak now', 'info');
+                };
+                
+                appState.voice.recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript.toLowerCase();
+                    processVoiceCommand(transcript);
+                };
+                
+                appState.voice.recognition.onerror = (event) => {
+                    showToast('Voice recognition error. Please try again.', 'error');
+                };
+                
+                appState.voice.recognition.onend = () => {
+                    appState.voice.listening = false;
+                    elements.voiceAssistant.classList.remove('listening');
+                };
+            } else {
+                showToast('Voice recognition not supported in your browser', 'warning');
+            }
+        }
+
+        function processVoiceCommand(command) {
+            showToast(`Heard: "${command}"`, 'info');
+            
+            if (command.includes('start quiz') || command.includes('begin test')) {
+                startQuiz('cardiology');
+            } else if (command.includes('flashcards') || command.includes('study cards')) {
+                showScreen('flashcards');
+            } else if (command.includes('flip') && appState.currentScreen === 'flashcards') {
+                elements.flashcard.classList.toggle('flipped');
+            } else if (command.includes('next') && appState.currentScreen === 'flashcards') {
+                nextFlashcard();
+            } else if (command.includes('home') || command.includes('dashboard')) {
+                showScreen('dashboard');
+            } else if (command.includes('profile')) {
+                showScreen('profile');
+            } else if (command.includes('search')) {
+                const searchTerm = command.replace('search', '').trim();
+                if (searchTerm) {
+                    elements.searchInput.value = searchTerm;
+                    performSearch(searchTerm);
+                }
+            } else {
+                showToast('I heard: ' + command, 'info');
+            }
+        }
+
+        // ========== ENHANCED STUDY TIMER ==========
+        function startTimer() {
+            if (appState.timer.interval) {
+                clearInterval(appState.timer.interval);
+            }
+            
+            appState.timer.active = true;
+            elements.studyTimer.style.display = 'block';
+            elements.timerStart.disabled = true;
+            elements.timerPause.disabled = false;
+            
+            appState.timer.interval = setInterval(() => {
+                if (appState.timer.time > 0) {
+                    appState.timer.time--;
+                    elements.timerDisplay.textContent = formatTime(appState.timer.time);
+                    
+                    // Notify when time is running low
+                    if (appState.timer.time === 300) { // 5 minutes
+                        showToast('5 minutes remaining! ⏰', 'warning');
+                    } else if (appState.timer.time === 60) { // 1 minute
+                        showToast('1 minute remaining! Hurry!', 'warning');
+                    }
+                } else {
+                    clearInterval(appState.timer.interval);
+                    appState.timer.active = false;
+                    elements.timerStart.disabled = false;
+                    showToast('Study session complete! 🎉', 'success');
+                    // Auto-start break timer
+                    startBreakTimer();
+                }
+            }, 1000);
+        }
+
+        function startBreakTimer() {
+            appState.timer.time = 5 * 60; // 5 minute break
+            appState.timer.mode = 'break';
+            elements.timerDisplay.textContent = formatTime(appState.timer.time);
+            showToast('Break time! 5 minutes ⏰', 'info');
+            startTimer();
+        }
+
+        // ========== ENHANCED SEARCH FUNCTIONALITY ==========
+        function performSearch(query) {
+            if (!query.trim()) return;
+            
+            showToast(`Searching for "${query}"...`, 'info');
+            simulateLoading(() => {
+                // Simulate search results
+                const results = [
+                    `Found 15 flashcards about "${query}"`,
+                    `8 practice questions on "${query}"`,
+                    `3 video lectures about "${query}"`,
+                    `2 study groups discussing "${query}"`
+                ];
+                
+                showToast(results[Math.floor(Math.random() * results.length)], 'success');
+                
+                // In a real app, display search results
+                elements.searchInput.value = '';
+            }, 800);
+        }
+
+        // ========== ENHANCED EVENT LISTENERS ==========
+        function initEventListeners() {
+            // Navigation
+            elements.navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const screen = item.getAttribute('data-screen');
+                    simulateLoading(() => showScreen(screen), 300);
+                });
+            });
+            
+            elements.profileBtn.addEventListener('click', () => {
+                simulateLoading(() => showScreen('profile'), 300);
+            });
+            
+            elements.backFromStudy.addEventListener('click', () => {
+                showScreen('dashboard');
+            });
+            
+            // Theme toggle
+            elements.themeToggle.addEventListener('click', () => {
+                appState.theme = appState.theme === 'light' ? 'dark' : 'light';
+                document.body.classList.toggle('dark-mode', appState.theme === 'dark');
+                elements.themeToggle.innerHTML = appState.theme === 'dark' ? 
+                    '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+                showToast(`${appState.theme === 'dark' ? 'Dark' : 'Light'} mode activated`, 'info');
+            });
+            
+            // Notification button
+            elements.notificationBtn.addEventListener('click', () => {
+                const unreadCount = appState.notifications.filter(n => !n.read).length;
+                if (unreadCount > 0) {
+                    showToast(`You have ${unreadCount} unread notifications`, 'info');
+                } else {
+                    showToast('No new notifications', 'info');
+                }
+            });
+            
+            // Daily goal
+            elements.dailyGoalBtn.addEventListener('click', () => {
+                showToast('Daily goal: 75% complete. 3 hours remaining.', 'info');
+            });
+            
+            // AI Assistant buttons
+            elements.aiViewPlan.addEventListener('click', () => {
+                simulateLoading(() => {
+                    showToast('AI Study Plan generated! Check your Study Plans.', 'success');
+                }, 1200);
+            });
+            
+            elements.aiGenerateQuiz.addEventListener('click', () => {
+                simulateLoading(() => startQuiz('cardiology'), 500);
+            });
+            
+            // Test buttons
+            elements.startCardioTest.addEventListener('click', () => {
+                simulateLoading(() => startQuiz('cardiology'), 500);
+            });
+            
+            elements.startPharmaTest.addEventListener('click', () => {
+                simulateLoading(() => startQuiz('pharmacology'), 500);
+            });
+            
+            elements.startNeuroQuiz.addEventListener('click', () => {
+                simulateLoading(() => {
+                    showToast('Neurology quiz starting...', 'info');
+                    // In real app, start neurology quiz
+                    startQuiz('cardiology'); // Using cardiology as example
+                }, 500);
+            });
+            
+            // View all buttons
+            elements.viewAllPaths.addEventListener('click', () => {
+                showScreen('study');
+            });
+            
+            elements.viewAllTests.addEventListener('click', () => {
+                showToast('Showing all available tests', 'info');
+            });
+            
+            elements.viewResources.addEventListener('click', () => {
+                showScreen('study');
+            });
+            
+            // Search
+            elements.searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch(elements.searchInput.value);
+                }
+            });
+            
+            // Voice search
+            elements.voiceSearch.addEventListener('click', () => {
+                if (appState.voice.recognition) {
+                    appState.voice.recognition.start();
+                } else {
+                    showToast('Voice recognition not available', 'error');
+                }
+            });
+            
+            elements.voiceAssistant.addEventListener('click', () => {
+                if (appState.voice.recognition) {
+                    if (appState.voice.listening) {
+                        appState.voice.recognition.stop();
+                    } else {
+                        appState.voice.recognition.start();
+                    }
+                } else {
+                    initVoiceRecognition();
+                    setTimeout(() => {
+                        if (appState.voice.recognition) {
+                            appState.voice.recognition.start();
+                        }
+                    }, 100);
+                }
+            });
+            
+            // Quick Action FAB
+            elements.quickActionFab.addEventListener('click', () => {
+                const actions = [
+                    { name: 'Start Timer', icon: '⏰', action: () => startTimer() },
+                    { name: 'Quick Quiz', icon: '📝', action: () => startQuiz('cardiology') },
+                    { name: 'Flashcards', icon: '🎴', action: () => showScreen('flashcards') },
+                    { name: 'AI Tutor', icon: '🤖', action: () => showToast('AI Tutor activated!', 'info') }
+                ];
+                
+                // Show quick actions menu (simplified)
+                const randomAction = actions[Math.floor(Math.random() * actions.length)];
+                randomAction.action();
+                showToast(`Quick action: ${randomAction.name} ${randomAction.icon}`, 'info');
+            });
+            
+            // Timer controls
+            elements.timerStart.addEventListener('click', () => {
+                startTimer();
+            });
+            
+            elements.timerPause.addEventListener('click', () => {
+                if (appState.timer.interval) {
+                    clearInterval(appState.timer.interval);
+                    appState.timer.interval = null;
+                    appState.timer.active = false;
+                    elements.timerStart.disabled = false;
+                    elements.timerPause.disabled = true;
+                    showToast('Timer paused', 'info');
+                }
+            });
+            
+            elements.timerStop.addEventListener('click', () => {
+                if (appState.timer.interval) {
+                    clearInterval(appState.timer.interval);
+                    appState.timer.interval = null;
+                }
+                appState.timer.active = false;
+                appState.timer.time = 25 * 60;
+                elements.timerDisplay.textContent = formatTime(appState.timer.time);
+                elements.timerStart.disabled = false;
+                elements.timerPause.disabled = true;
+                elements.studyTimer.style.display = 'none';
+                showToast('Timer stopped', 'info');
+            });
+            
+            // Quiz navigation
+            elements.quizPrev.addEventListener('click', () => {
+                if (appState.quiz.currentQuestion > 0) {
+                    appState.quiz.currentQuestion--;
+                    loadQuizQuestion();
+                }
+            });
+            
+            elements.quizNext.addEventListener('click', () => {
+                if (!appState.quiz.userAnswers[appState.quiz.currentQuestion]) {
+                    showToast('Please select an answer', 'warning');
+                    return;
+                }
+                
+                if (appState.quiz.currentQuestion < appState.quiz.questions.length - 1) {
+                    appState.quiz.currentQuestion++;
+                    loadQuizQuestion();
+                } else {
+                    finishQuiz();
+                }
+            });
+            
+            // Results screen buttons
+            elements.detailedAnalytics.addEventListener('click', () => {
+                simulateLoading(() => {
+                    showScreen('analytics');
+                    showToast('Detailed analytics loaded', 'success');
+                }, 800);
+            });
+            
+            elements.reviewAnswers.addEventListener('click', () => {
+                showToast('Answer review feature coming soon!', 'info');
+            });
+            
+            elements.homeFromResults.addEventListener('click', () => {
+                showScreen('dashboard');
+            });
+            
+            // Flashcard controls
+            elements.flashcard.addEventListener('click', () => {
+                elements.flashcard.classList.toggle('flipped');
+            });
+            
+            elements.flashcardFlip.addEventListener('click', () => {
+                elements.flashcard.classList.toggle('flipped');
+            });
+            
+            elements.flashcardAgain.addEventListener('click', () => {
+                showToast('Card marked for review', 'info');
+            });
+            
+            elements.flashcardNext.addEventListener('click', () => {
+                nextFlashcard();
+            });
+            
+            // Study categories
+            document.querySelectorAll('.study-category').forEach(category => {
+                category.addEventListener('click', (e) => {
+                    const categoryId = e.currentTarget.id;
+                    let message = '';
+                    
+                    switch(categoryId) {
+                        case 'smartFlashcards':
+                        case 'smartFlashcardsFull':
+                            showScreen('flashcards');
+                            return;
+                        case 'virtualLabs':
+                            message = 'Launching 3D Virtual Lab...';
+                            break;
+                        case 'caseStudies':
+                        case 'caseStudiesFull':
+                            message = 'Loading case studies...';
+                            break;
+                        case 'aiTutor':
+                        case 'aiTutorFull':
+                            message = 'Connecting to AI Tutor...';
+                            break;
+                        default:
+                            message = 'Opening learning resource...';
+                    }
+                    
+                    showToast(message, 'info');
+                    simulateLoading(() => {
+                        showToast('Resource loaded successfully!', 'success');
+                    }, 1000);
+                });
+            });
+            
+            // Subject cards
+            document.querySelectorAll('.subject-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const subject = e.currentTarget.getAttribute('data-subject');
+                    showToast(`Opening ${subject} learning path`, 'info');
+                    simulateLoading(() => {
+                        // In real app, navigate to subject details
+                        showToast(`${subject} path loaded with 50 topics`, 'success');
+                    }, 800);
+                });
+            });
+            
+            // Community buttons
+            document.getElementById('createDiscussion')?.addEventListener('click', () => {
+                const topic = prompt('Enter discussion topic:');
+                if (topic) {
+                    simulateLoading(() => {
+                        showToast(`Discussion "${topic}" created successfully!`, 'success');
+                    }, 800);
+                }
+            });
+            
+            document.getElementById('joinMonthlyChallenge')?.addEventListener('click', () => {
+                simulateLoading(() => {
+                    showToast('Joined monthly challenge! Complete 20 study hours.', 'success');
+                }, 800);
+            });
+        }
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize the app
+            showScreen('dashboard');
+            initEventListeners();
+            initVoiceRecognition();
+            
+            // Show welcome message
+            setTimeout(() => {
+                showToast('🎉 Welcome to StudyMaster Pro Max! AI tutor activated.', 'success');
+            }, 1000);
+            
+            // Auto-update stats (simulated)
+            setInterval(() => {
+                if (appState.user.stats.dailyGoal < 100) {
+                    appState.user.stats.dailyGoal += 0.2;
+                    // Update UI if on dashboard
+                    if (appState.currentScreen === 'dashboard') {
+                        elements.dailyGoalBtn.querySelector('span').textContent = 
+                            `Today's Goal: ${Math.round(appState.user.stats.dailyGoal)}%`;
+                    }
+                }
+            }, 30000);
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + K for search
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    elements.searchInput.focus();
+                    showToast('Search activated. Type your query.', 'info');
+                }
+                
+                // Escape to go back
+                if (e.key === 'Escape' && appState.currentScreen !== 'dashboard') {
+                    showScreen('dashboard');
+                }
+                
+                // Space for voice (when not in input)
+                if (e.key === ' ' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    if (appState.voice.recognition) {
+                        appState.voice.recognition.start();
+                    }
+                }
+            });
+            
+            // Initialize user stats display
+            updateUserStatsDisplay();
+        });
+
+        function updateUserStatsDisplay() {
+            // Update any stats displays on the page
+            // This would be called when stats change
+        }
+    </script>
+</body>
+</html>
